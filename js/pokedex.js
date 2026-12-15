@@ -57,6 +57,30 @@ const sortButton = document.querySelector('#sort'); // le bouton de tri (# ou A)
  */
 function createCard(pokemon) {
   // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « createCard ».
+  const number = document.createElement('span');
+  number.className = 'card-number';
+  number.textContent = `#${pokemon.number}`;
+
+  const image = document.createElement('img');
+  image.className = 'card-image';
+  image.src = pokemon.image;
+  image.alt = '';
+  image.width = 72;
+  image.height = 72;
+
+  const name = document.createElement('span');
+  name.className = 'card-name';
+  name.textContent = pokemon.name;
+
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'card';
+  card.dataset.id = pokemon.id;
+  card.append(number, image, name);
+
+  const item = document.createElement('li');
+  item.append(card);
+  return item;
 }
 
 /**
@@ -80,7 +104,7 @@ function renderList(pokemons) {
 
 /**
  * Fourni : met un texte en minuscules et sans accents, pour comparer ce que l'utilisateur tape
- * avec nos données. "Évoli", "EVOLI" et "evoli" deviennent tous "evoli".
+ * avec nos données. "Évoli", "EVOLI" et  "evoli" deviennent tous "evoli".
  * @param {string} text
  * @returns {string}
  */
